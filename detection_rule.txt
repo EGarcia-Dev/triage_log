@@ -1,0 +1,23 @@
+
+
+title: Vulnerability Scanner User Agent Detected
+id: a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d
+status: experimental
+description: Detects HTTP requests containing User-Agent strings associated with known vulnerability scanning tools such as sqlmap, Nikto, and masscan.
+author: Detection Engineer
+date: 2026-07-25
+logsource:
+    category: webserver
+    product: webserver
+    service: accesslog
+detection:
+    selection:
+        http.user_agent|contains:
+            - 'sqlmap'
+            - 'Nikto'
+            - 'masscan'
+    condition: selection
+level: medium
+tags:
+    - attack.reconnaissance
+    - attack.t1595
